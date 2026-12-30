@@ -16,7 +16,7 @@ def generate_launch_description():
         Command([FindExecutable(name='xacro'), ' ', xacro_file]), value_type=str)
 
     return LaunchDescription([
-        DeclareLaunchArgument('variant', default_value='nurse', choices=['base', 'nurse']),
+        DeclareLaunchArgument('variant', default_value='nurse', choices=['all', 'nurse']),
         DeclareLaunchArgument('rviz', default_value='true', choices=['true', 'false']),
         Node(
             package='robot_state_publisher',

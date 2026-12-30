@@ -7,11 +7,11 @@
 
 產品介紹見[威剛智聯官網](https://www.adata-ai.com/)。
 
-| base | nurse |
+| all | nurse |
 |---|---|
-| ![AMR50 base](docs/rviz_base.png) | ![AMR50 nurse](docs/rviz_nurse.png) |
-| `robots/amr50_base.urdf.xacro` | `robots/amr50_nurse.urdf.xacro` |
-| 底盤、輪子、2 顆 LiDAR、2 顆相機、4 顆超音波 | base 加上櫃體、平板電腦、上層相機 |
+| ![AMR50 all](docs/rviz_all.png) | ![AMR50 nurse](docs/rviz_nurse.png) |
+| `robots/amr50_all.urdf.xacro` | `robots/amr50_nurse.urdf.xacro` |
+| 底盤、輪子、2 顆 LiDAR、2 顆相機、4 顆超音波 | all 加上櫃體、平板電腦、上層相機 |
 
 圖中座標軸：紅＝x、綠＝y、藍＝z。
 
@@ -59,15 +59,15 @@ rosdep install --from-paths src/amr_description --ignore-src -r -y
 ros2 launch amr_description display.launch.py
 ```
 
-如果你的車是 base 版本（沒有上層櫃體），要加上 `variant:=base`：
+如果你的車是 all 版本（沒有上層櫃體），要加上 `variant:=all`：
 
 ```bash
-ros2 launch amr_description display.launch.py variant:=base
+ros2 launch amr_description display.launch.py variant:=all
 ```
 
 | 參數 | 預設值 | 說明 |
 |---|---|---|
-| `variant` | `nurse` | `base` 或 `nurse`，請選和你的車相同的版本 |
+| `variant` | `nurse` | `all` 或 `nurse`，請選和你的車相同的版本 |
 | `rviz` | `true` | 設成 `false` 只發布 TF 和 `/robot_description`，不開 RViz |
 
 和驅動一起使用時，在另一個終端機執行，不用開 RViz。依你的車選一個指令：
@@ -76,8 +76,8 @@ ros2 launch amr_description display.launch.py variant:=base
 # nurse（預設）
 ros2 launch amr_description display.launch.py rviz:=false
 
-# base
-ros2 launch amr_description display.launch.py variant:=base rviz:=false
+# all
+ros2 launch amr_description display.launch.py variant:=all rviz:=false
 ```
 
 所有程式要在同一個 `ROS_DOMAIN_ID`，container 已經設成 99。
@@ -133,7 +133,7 @@ ros2 run tf2_ros tf2_echo base_link front_laser
 | 路徑 | 內容 |
 |---|---|
 | `robots/` | 兩個版本的入口檔，launch 會讀這裡 |
-| `urdf/amr50_base.xacro` | 底盤和底盤上的感測器，兩個版本共用 |
+| `urdf/amr50_all.xacro` | 底盤和底盤上的感測器，兩個版本共用 |
 | `urdf/nurse_upper.xacro` | nurse 的櫃體、平板電腦和上層相機 |
 | `urdf/common.xacro` | 共用的 macro 和顏色 |
 | `meshes/` | 外觀模型 |
@@ -145,7 +145,7 @@ ros2 run tf2_ros tf2_echo base_link front_laser
 <?xml version="1.0"?>
 <robot name="my_amr50" xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:include filename="$(find amr_description)/urdf/common.xacro" />
-  <xacro:include filename="$(find amr_description)/urdf/amr50_base.xacro" />
+  <xacro:include filename="$(find amr_description)/urdf/amr50_all.xacro" />
   <xacro:frame name="my_sensor" xyz="0.10 0 0.30" />
 </robot>
 ```

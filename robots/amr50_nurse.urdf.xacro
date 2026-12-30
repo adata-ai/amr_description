@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="amr50_nurse" xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:include filename="$(find amr_description)/urdf/common.xacro" />
-  <xacro:include filename="$(find amr_description)/urdf/amr50_base.xacro" />
+  <xacro:include filename="$(find amr_description)/urdf/amr50_all.xacro" />
   <xacro:include filename="$(find amr_description)/urdf/nurse_upper.xacro" />
 </robot>

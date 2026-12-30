@@ -9,7 +9,7 @@
 
   <!-- body -->
   <link name="base_body_link">
-    <xacro:mesh_visual file="${mesh_dir}/amr50/base.stl" material="shell_white" />
+    <xacro:mesh_visual file="${mesh_dir}/amr50/all.stl" material="shell_white" />
     <xacro:s2_visual xyz="0.200 -0.160 0.1714" yaw="${0.75 * PI}" />
     <xacro:s2_visual xyz="-0.200 0.160 0.1714" yaw="${-0.25 * PI}" />
     <xacro:d435_visual xyz="0.250 0 0.1944" />

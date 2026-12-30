@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- AMR50 nurse cabinet and top camera. Add on top of amr50_base.xacro. -->
+<!-- AMR50 nurse cabinet and top camera. Add on top of amr50_all.xacro. -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
   <link name="upper_body_link">
     <xacro:mesh_visual file="${mesh_dir}/amr50/nurse_upper.stl" material="shell_white" />
