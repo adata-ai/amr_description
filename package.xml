@@ -3,8 +3,7 @@
   <name>amr_description</name>
   <version>0.1.0</version>
   <description>URDF model and meshes of the ADATA AMR50 (base and nurse versions).</description>
-  <!-- TODO before publishing: maintainer name and a public address -->
-  <maintainer email="todo@example.com">ADATA AMR team</maintainer>
+  <maintainer email="Sales@adata-ai.com">ADATA AMR team</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
