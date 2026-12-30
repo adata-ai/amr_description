@@ -1,4 +1,10 @@
-# Third-party models
+# amr_description
+
+Copyright 2026 ADATA AI
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+## Third-party models
 
 | File | Source | License | Changes |
 |---|---|---|---|

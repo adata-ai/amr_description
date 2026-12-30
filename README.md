@@ -53,6 +53,14 @@ rosdep install --from-paths src/amr_description --ignore-src -r -y
 
 ## 執行
 
+預設顯示 nurse 版本：
+
+```bash
+ros2 launch amr_description display.launch.py
+```
+
+如果你的車是 base 版本（沒有上層櫃體），要加上 `variant:=base`：
+
 ```bash
 ros2 launch amr_description display.launch.py variant:=base
 ```
@@ -62,9 +70,13 @@ ros2 launch amr_description display.launch.py variant:=base
 | `variant` | `nurse` | `base` 或 `nurse`，請選和你的車相同的版本 |
 | `rviz` | `true` | 設成 `false` 只發布 TF 和 `/robot_description`，不開 RViz |
 
-和驅動一起使用時，在另一個終端機執行，不用開 RViz：
+和驅動一起使用時，在另一個終端機執行，不用開 RViz。依你的車選一個指令：
 
 ```bash
+# nurse（預設）
+ros2 launch amr_description display.launch.py rviz:=false
+
+# base
 ros2 launch amr_description display.launch.py variant:=base rviz:=false
 ```
 
@@ -154,6 +166,8 @@ ros2 run tf2_ros tf2_echo base_link front_laser
 - 本套件不發布 `odom` 到 `base_link` 的 TF。
 
 ## 授權
+
+Copyright 2026 ADATA AI
 
 Apache License 2.0，條款見 [LICENSE](LICENSE)。第三方模型的來源和授權見 [NOTICE.md](NOTICE.md)。
 
