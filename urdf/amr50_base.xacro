@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!-- AMR50 chassis with its sensors. Metres. base_link is the middle of the drive axle, 0.075 m above the floor. -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:property name="wheel_radius" value="0.075" />
+  <xacro:property name="caster_radius" value="0.025" />
+
+  <link name="base_link" />
+  <xacro:frame name="base_footprint" xyz="0 0 ${-wheel_radius}" />
+
+  <!-- body -->
+  <link name="base_body_link">
+    <xacro:mesh_visual file="${mesh_dir}/amr50/base.stl" material="shell_white" />
+    <xacro:s2_visual xyz="0.200 -0.160 0.1714" yaw="${0.75 * PI}" />
+    <xacro:s2_visual xyz="-0.200 0.160 0.1714" yaw="${-0.25 * PI}" />
+    <xacro:d435_visual xyz="0.250 0 0.1944" />
+    <xacro:d435_visual xyz="-0.250 0 0.1944" yaw="${PI}" />
+    <xacro:box_collision xyz="0 0 0.0985" size="0.500 0.420 0.289" />
+  </link>
+  <xacro:fixed name="base_body_joint" parent="base_link" child="base_body_link" />
+
+  <!-- wheels -->
+  <xacro:wheel name="left_wheel_link" xyz="0 0.177 0" radius="${wheel_radius}" width="0.034" />
+  <xacro:wheel name="right_wheel_link" xyz="0 -0.177 0" radius="${wheel_radius}" width="0.034" />
+  <xacro:property name="caster_z" value="${caster_radius - wheel_radius}" />
+  <xacro:wheel name="front_left_caster_link" xyz="0.200 0.160 ${caster_z}" radius="${caster_radius}" width="0.040" axle_x="0.012" />
+  <xacro:wheel name="front_right_caster_link" xyz="0.200 -0.160 ${caster_z}" radius="${caster_radius}" width="0.040" axle_x="0.012" />
+  <xacro:wheel name="rear_left_caster_link" xyz="-0.200 0.160 ${caster_z}" radius="${caster_radius}" width="0.040" axle_x="0.012" />
+  <xacro:wheel name="rear_right_caster_link" xyz="-0.200 -0.160 ${caster_z}" radius="${caster_radius}" width="0.040" axle_x="0.012" />
+
+  <!-- lidars, mounted upside down -->
+  <xacro:frame name="front_laser" xyz="0.200 -0.160 0.145" rpy="${PI} 0 ${0.75 * PI}" />
+  <xacro:frame name="rear_laser" xyz="-0.200 0.160 0.145" rpy="${PI} 0 ${-0.25 * PI}" />
+
+  <!-- cameras: parent frames for the realsense2_camera TF tree.
+       y is 0 on purpose, see "Camera frames" in the README. -->
+  <xacro:frame name="front_stereo_camera_link" xyz="0.250 0 0.195" />
+  <xacro:frame name="rear_stereo_camera_link" xyz="-0.250 0 0.195" rpy="0 0 ${PI}" />
+
+  <!-- ultrasonic sensors -->
+  <xacro:frame name="front_ultrasound" xyz="0.250 0 0.065" />
+  <xacro:frame name="rear_ultrasound" xyz="-0.250 0 -0.010" rpy="0 0 ${PI}" />
+  <xacro:frame name="left_ultrasound" xyz="0.1235 0.210 -0.010" rpy="0 0 ${PI/2}" />
+  <xacro:frame name="right_ultrasound" xyz="0.1235 -0.210 -0.010" rpy="0 0 ${-PI/2}" />
+</robot>

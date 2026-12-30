@@ -1,0 +1,81 @@
+Visualization Manager:
+  Class: ""
+  Displays:
+    - {Class: rviz_default_plugins/Grid, Name: Grid, Enabled: true, Cell Size: 0.5, Plane Cell Count: 10}
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Source: Topic
+      Description Topic: {Value: /robot_description, Depth: 1, Durability Policy: Transient Local, History Policy: Keep Last, Reliability Policy: Reliable}
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 0.4
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Marker Scale: 0.4
+      Show Names: true
+      Show Axes: true
+      Show Arrows: false
+      Frame Timeout: 15
+      Frames:
+        All Enabled: false
+        base_link:
+          Value: true
+        base_footprint:
+          Value: true
+        front_laser:
+          Value: true
+        rear_laser:
+          Value: true
+        front_stereo_camera_link:
+          Value: true
+        rear_stereo_camera_link:
+          Value: true
+        top_stereo_camera_link:
+          Value: true
+        front_ultrasound:
+          Value: true
+        rear_ultrasound:
+          Value: true
+        left_ultrasound:
+          Value: true
+        right_ultrasound:
+          Value: true
+        base_body_link:
+          Value: false
+        upper_body_link:
+          Value: false
+        panel_pc_link:
+          Value: false
+        left_wheel_link:
+          Value: false
+        right_wheel_link:
+          Value: false
+        front_left_caster_link:
+          Value: false
+        front_right_caster_link:
+          Value: false
+        rear_left_caster_link:
+          Value: false
+        rear_right_caster_link:
+          Value: false
+  Global Options: {Background Color: 48; 48; 48, Fixed Frame: base_footprint, Frame Rate: 30}
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+      Distance: 3.2
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.65
+      Focal Shape Fixed Size: true
+      Pitch: 0.3
+      Yaw: 0.6
+    Saved: ~
+Window Geometry: {Width: 1200, Height: 900}

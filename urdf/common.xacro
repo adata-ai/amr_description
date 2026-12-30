@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:property name="PI" value="3.1415926535897931" />
+  <xacro:property name="mesh_dir" value="package://amr_description/meshes" />
+
+  <material name="shell_white"><color rgba="0.92 0.93 0.94 1" /></material>
+  <material name="grey"><color rgba="0.62 0.65 0.68 1" /></material>
+  <material name="dark"><color rgba="0.12 0.12 0.13 1" /></material>
+
+  <xacro:macro name="fixed" params="name parent child xyz:='0 0 0' rpy:='0 0 0'">
+    <joint name="${name}" type="fixed">
+      <origin xyz="${xyz}" rpy="${rpy}" />
+      <parent link="${parent}" />
+      <child link="${child}" />
+    </joint>
+  </xacro:macro>
+
+  <!-- a frame without geometry -->
+  <xacro:macro name="frame" params="name parent:=base_link xyz rpy:='0 0 0'">
+    <link name="${name}" />
+    <xacro:fixed name="${name}_joint" parent="${parent}" child="${name}" xyz="${xyz}" rpy="${rpy}" />
+  </xacro:macro>
+
+  <xacro:macro name="mesh_visual" params="file material xyz:='0 0 0' rpy:='0 0 0'">
+    <visual>
+      <origin xyz="${xyz}" rpy="${rpy}" />
+      <geometry><mesh filename="${file}" /></geometry>
+      <material name="${material}" />
+    </visual>
+  </xacro:macro>
+
+  <xacro:macro name="box_collision" params="xyz size rpy:='0 0 0'">
+    <collision>
+      <origin xyz="${xyz}" rpy="${rpy}" />
+      <geometry><box size="${size}" /></geometry>
+    </collision>
+  </xacro:macro>
+
+  <!-- D435 housing. xyz is the middle of its front plate, not camera_link. -->
+  <xacro:macro name="d435_visual" params="xyz yaw:=0">
+    <xacro:mesh_visual file="package://realsense2_description/meshes/d435.dae" material="grey"
+                       xyz="${xyz}" rpy="${PI/2} 0 ${PI/2 + yaw}" />
+  </xacro:macro>
+
+  <!-- RPLIDAR S2 mounted upside down. xyz is its mounting face. -->
+  <xacro:macro name="s2_visual" params="xyz yaw">
+    <xacro:mesh_visual file="${mesh_dir}/sensors/rplidar_s2_light.stl" material="grey" xyz="${xyz}" rpy="${PI} 0 ${yaw}" />
+    <xacro:mesh_visual file="${mesh_dir}/sensors/rplidar_s2_dark.stl" material="dark" xyz="${xyz}" rpy="${PI} 0 ${yaw}" />
+  </xacro:macro>
+
+  <!-- wheel drawn as a cylinder, axle along y -->
+  <xacro:macro name="wheel" params="name xyz radius width axle_x:=0">
+    <link name="${name}">
+      <visual>
+        <origin xyz="${axle_x} 0 0" rpy="${PI/2} 0 0" />
+        <geometry><cylinder radius="${radius}" length="${width}" /></geometry>
+        <material name="dark" />
+      </visual>
+    </link>
+    <xacro:fixed name="${name}_joint" parent="base_link" child="${name}" xyz="${xyz}" />
+  </xacro:macro>
+</robot>

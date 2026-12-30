@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!-- AMR50 nurse cabinet and top camera. Add on top of amr50_base.xacro. -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <link name="upper_body_link">
+    <xacro:mesh_visual file="${mesh_dir}/amr50/nurse_upper.stl" material="shell_white" />
+    <xacro:mesh_visual file="${mesh_dir}/amr50/nurse_doors.stl" material="grey" />
+    <xacro:d435_visual xyz="0.0850 0 1.3120" />
+    <!-- cabinet, front lip, cabinet head, camera cover -->
+    <xacro:box_collision xyz="-0.0125 0 0.6480" size="0.4750 0.4200 0.8092" />
+    <xacro:box_collision xyz="0.2375 0 0.2569" size="0.0250 0.4200 0.0270" />
+    <xacro:box_collision xyz="-0.0815 0 1.1720" size="0.3370 0.4200 0.2388" />
+    <xacro:box_collision xyz="0.0685 0 1.3114" size="0.0330 0.2200 0.0400" />
+  </link>
+  <xacro:fixed name="upper_body_joint" parent="base_link" child="upper_body_link" />
+
+  <!-- 15.6 inch panel PC, x axis = screen normal, leaning back 30 deg -->
+  <link name="panel_pc_link">
+    <visual>
+      <geometry><box size="0.0519 0.3916 0.2410" /></geometry>
+      <material name="dark" />
+    </visual>
+    <xacro:box_collision xyz="0 0 0" size="0.0519 0.3916 0.2410" />
+  </link>
+  <xacro:fixed name="panel_pc_joint" parent="upper_body_link" child="panel_pc_link"
+               xyz="0.1326 0 1.1622" rpy="0 ${-PI/6} 0" />
+
+  <!-- left infrared imager (depth origin): 4.3 mm behind the front plate, 17.5 mm left of the housing centre -->
+  <xacro:frame name="top_stereo_camera_link" xyz="0.0807 0.0175 1.3120" />
+</robot>
