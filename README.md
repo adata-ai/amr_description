@@ -82,7 +82,7 @@ ros2 run tf2_ros tf2_echo base_link front_laser
 
 ### 用 RViz 看感測器資料
 
-照各驅動的 README 啟動 LiDAR 和相機，再把 RViz 的 **Fixed Frame** 設成 `base_link`，加入下面的 topic：
+照各驅動的 README 啟動 LiDAR、相機和 micro-ROS Agent，再把 RViz 的 **Fixed Frame** 設成 `base_link`，加入下面的 topic：
 
 | 資料 | Topic | Frame | 驅動 |
 |---|---|---|---|
@@ -90,6 +90,7 @@ ros2 run tf2_ros tf2_echo base_link front_laser
 | 後 LiDAR | `/rear_scan_ori` | `rear_laser` | [sllidar_ros2](https://github.com/adata-ai/sllidar_ros2) |
 | 前相機點雲 | `/front_stereo_camera/depth/color/points` | 接在 `front_stereo_camera_link` 下 | [realsense-ros](https://github.com/adata-ai/realsense-ros) |
 | 後相機點雲 | `/rear_stereo_camera/depth/color/points` | 接在 `rear_stereo_camera_link` 下 | [realsense-ros](https://github.com/adata-ai/realsense-ros) |
+| 超音波（前、左、後、右） | `/ultrasound_1`～`/ultrasound_4` | `ultrasound_1`～`ultrasound_4` | [micro_ros](https://github.com/adata-ai/micro_ros) |
 
 ## Frame
 
@@ -103,10 +104,10 @@ ros2 run tf2_ros tf2_echo base_link front_laser
 | `front_stereo_camera_link` | 0.250 | 0 | 0.195 | 朝前 |
 | `rear_stereo_camera_link` | -0.250 | 0 | 0.195 | 朝後 |
 | `top_stereo_camera_link`（只有 nurse） | 0.0807 | 0.0175 | 1.3120 | 朝前 |
-| `front_ultrasound` | 0.250 | 0 | 0.065 | 朝前 |
-| `rear_ultrasound` | -0.250 | 0 | -0.010 | 朝後 |
-| `left_ultrasound` | 0.1235 | 0.210 | -0.010 | 朝左 |
-| `right_ultrasound` | 0.1235 | -0.210 | -0.010 | 朝右 |
+| `ultrasound_1` | 0.250 | 0 | 0.065 | 朝前 |
+| `ultrasound_2` | 0.1235 | 0.210 | -0.010 | 朝左 |
+| `ultrasound_3` | -0.250 | 0 | -0.010 | 朝後 |
+| `ultrasound_4` | 0.1235 | -0.210 | -0.010 | 朝右 |
 
 ### 相機 frame 的原點
 

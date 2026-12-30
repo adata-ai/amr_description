@@ -36,9 +36,10 @@
   <xacro:frame name="front_stereo_camera_link" xyz="0.250 0 0.195" />
   <xacro:frame name="rear_stereo_camera_link" xyz="-0.250 0 0.195" rpy="0 0 ${PI}" />
 
-  <!-- ultrasonic sensors -->
-  <xacro:frame name="front_ultrasound" xyz="0.250 0 0.065" />
-  <xacro:frame name="rear_ultrasound" xyz="-0.250 0 -0.010" rpy="0 0 ${PI}" />
-  <xacro:frame name="left_ultrasound" xyz="0.1235 0.210 -0.010" rpy="0 0 ${PI/2}" />
-  <xacro:frame name="right_ultrasound" xyz="0.1235 -0.210 -0.010" rpy="0 0 ${-PI/2}" />
+  <!-- ultrasonic sensors: names match the frame_id sent by the CCU
+       (1 front, 2 left, 3 rear, 4 right) -->
+  <xacro:frame name="ultrasound_1" xyz="0.250 0 0.065" />
+  <xacro:frame name="ultrasound_2" xyz="0.1235 0.210 -0.010" rpy="0 0 ${PI/2}" />
+  <xacro:frame name="ultrasound_3" xyz="-0.250 0 -0.010" rpy="0 0 ${PI}" />
+  <xacro:frame name="ultrasound_4" xyz="0.1235 -0.210 -0.010" rpy="0 0 ${-PI/2}" />
 </robot>

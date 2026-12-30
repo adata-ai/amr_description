@@ -34,13 +34,13 @@ Visualization Manager:
           Value: true
         top_stereo_camera_link:
           Value: true
-        front_ultrasound:
+        ultrasound_1:
           Value: true
-        rear_ultrasound:
+        ultrasound_2:
           Value: true
-        left_ultrasound:
+        ultrasound_3:
           Value: true
-        right_ultrasound:
+        ultrasound_4:
           Value: true
         base_body_link:
           Value: false
