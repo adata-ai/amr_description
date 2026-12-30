@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>amr_description</name>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <description>URDF model and meshes of the ADATA AMR50 (all and nurse versions).</description>
   <maintainer email="Sales@adata-ai.com">ADATA AMR team</maintainer>
   <license>Apache-2.0</license>
